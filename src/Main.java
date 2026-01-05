@@ -1,46 +1,53 @@
+import AITU.Student;
+import GEOMETRY.Circle;
+import GEOMETRY.Point;
+import GEOMETRY.Rectangle;
+
 import java.util.Random;
+
 
 public class Main {
     public static void main(String[] args) {
-        System.out.println("Test first: GEOMETRY");
+        System.out.println("1. POINT TEST");
+        Point p1 = new Point(0, 0);
+        Point p2 = new Point(3, 4);
+        System.out.println("Distance: " + p1.distance(p2)); // 5.0
 
-        // Тест Круга
-        CustomCircle c1 = new CustomCircle(0, 0, 10);
-        CustomCircle c2 = new CustomCircle(2, 2, 3);
-        System.out.println("Circle1 contains Circle2: " + c1.contains(c2));
-        System.out.println("Point (11,0) in Circle1: " + c1.hasPoint(11, 0));
+        System.out.println("\n2. CIRCLE TEST");
+        Circle c1 = new Circle(0, 0, 5);
+        Circle c2 = new Circle(1, 1, 2);
+        System.out.println("Area: " + String.format("%.2f", c1.getArea()));
+        System.out.println("C1 contains point (1,1): " + c1.contains(1, 1));
+        System.out.println("C1 contains C2: " + c1.contains(c2));
 
-        // Тест Прямоугольника
-        Box b1 = new Box(0, 0, 10, 10);
-        Box b2 = new Box(8, 0, 5, 5);
-        System.out.println("Box1 overlaps Box2: " + b1.overlaps(b2));
+        System.out.println("\n3. RECTANGLE TEST ===");
+        Rectangle r1 = new Rectangle(0, 0, 10, 10);
+        Rectangle r2 = new Rectangle(8, 8, 5, 5);
+        System.out.println("R1 Perimeter: " + r1.getPerimeter());
+        System.out.println("R1 overlaps R2: " + r1.overlaps(r2));
 
-        // Тест Треугольника
-        Trigo t = new Trigo(new aitu_task.Vec2(0, 0), new aitu_task.Vec2(5, 0), new aitu_task.Vec2(0, 5));
-        System.out.println("Area of Triangle: " + t.area());
-        System.out.println("Point (1,1) in Triangle: " + t.hasPoint(new aitu_task.Vec2(1, 1)));
+        System.out.println("\n4. TRIANGLE TEST");
+        GEOMETRY.Triangle t1 = new GEOMETRY.Triangle(new Point(0,0), new Point(4,0), new Point(0,4));
+        System.out.println("Triangle Area: " + t1.getArea());
+        System.out.println("Contains point (1,1): " + t1.contains(new Point(1,1)));
 
-        System.out.println("\nTest second: students");
-        UniGroup group = new UniGroup();
-        Random r = new Random();
+        System.out.println("\n5. STUDENT & GROUP TEST");
+        AITU.Group g = new AITU.Group("SE-2401");
+        Random rnd = new Random();
+        String[] names = {"Madi", "Alua", "Damir", "Zere", "Ilyas"};
 
-        Scholar s1 = new Scholar("Madi", "Aitu");
-        Scholar s2 = new Scholar("Alua", "Se");
-        Scholar s3 = new Scholar("Ilyas", "It");
-
-        Scholar[] ss = {s1, s2, s3};
-        for (Scholar s : ss) {
-            for (int i = 0; i < 3; i++) s.pushGrade(3.0 + r.nextDouble());
-            group.add(s);
+        for (String n : names) {
+            Student s = new Student(n, "AITU");
+            for (int i = 0; i < 5; i++) s.addGrade(2.5 + rnd.nextDouble() * 1.5);
+            g.addStudent(s);
+            System.out.println(s.getId() + " " + s.getFullName() + " | GPA: " + String.format("%.2f", s.getGpa()));
         }
 
-        System.out.println("Initial list:");
-        group.listAll();
+        System.out.println("\n" + g.toString());
+        g.printHallOfFame();
 
-        System.out.println("\nRemoving student with ID 250002...");
-        group.remove(250002);
-
-        System.out.println("Updated list:");
-        group.listAll();
+        System.out.println("\nRemoving student 250002..");
+        g.removeStudent(250002);
+        System.out.println(g.toString());
     }
 }
