@@ -2,7 +2,7 @@ import java.util.Random;
 
 public class Main {
     public static void main(String[] args) {
-        System.out.println("=== TEST 1: GEOMETRY ===");
+        System.out.println("Test first: GEOMETRY");
 
         // Тест Круга
         CustomCircle c1 = new CustomCircle(0, 0, 10);
@@ -20,7 +20,7 @@ public class Main {
         System.out.println("Area of Triangle: " + t.area());
         System.out.println("Point (1,1) in Triangle: " + t.hasPoint(new aitu_task.Vec2(1, 1)));
 
-        System.out.println("\n=== TEST 2: STUDENTS ===");
+        System.out.println("\nTest second: students");
         UniGroup group = new UniGroup();
         Random r = new Random();
 
